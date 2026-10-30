@@ -102,7 +102,7 @@ public class GeodeRegionsHealthIndicatorUnitTests {
 		when(mockRegionTwo.getAttributes().getLoadFactor()).thenReturn(0.0f);
 		when(mockRegionTwo.getAttributes().getKeyConstraint()).thenReturn((Class) Integer.class);
 		when(mockRegionTwo.getAttributes().getPoolName()).thenReturn("TestPool");
-		when(mockRegionTwo.getAttributes().getScope()).thenReturn(Scope.DISTRIBUTED_NO_ACK);
+		when(mockRegionTwo.getAttributes().getScope()).thenReturn(Scope.DISTRIBUTED_ACK);
 		when(mockRegionTwo.getAttributes().getStatisticsEnabled()).thenReturn(true);
 		when(mockRegionTwo.getAttributes().getValueConstraint()).thenReturn((Class) String.class);
 
@@ -171,7 +171,7 @@ public class GeodeRegionsHealthIndicatorUnitTests {
 		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.load-factor", 0.0f);
 		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.key-constraint", Integer.class.getName());
 		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.pool-name", "TestPool");
-		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.scope", Scope.DISTRIBUTED_NO_ACK.toString());
+		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.scope", Scope.DISTRIBUTED_ACK.toString());
 		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.statistics-enabled", "Yes");
 		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.expiration.entry.tti.action", ExpirationAction.INVALIDATE.toString());
 		assertThat(healthDetails).containsEntry("geode.cache.regions.MockRegionTwo.expiration.entry.tti.timeout", 600);
