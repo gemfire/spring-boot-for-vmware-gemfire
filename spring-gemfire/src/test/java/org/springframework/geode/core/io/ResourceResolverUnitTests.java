@@ -19,9 +19,8 @@ import java.util.Set;
 
 import org.junit.Test;
 
-import org.apache.shiro.util.CollectionUtils;
-
 import org.springframework.core.io.Resource;
+import org.springframework.data.gemfire.util.CollectionUtils;
 
 /**
  * Unit Tests for {@link ResourceResolver}.
