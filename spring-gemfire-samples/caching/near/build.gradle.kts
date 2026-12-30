@@ -35,6 +35,6 @@ dependencies {
 
 tasks.getByName<Test>("test") { forkEvery = 1
   maxParallelForks = 4
-  val springTestGemfireDockerImage: String by project
+  val springTestGemfireDockerImage = project.property("springTestGemfireDockerImage") as String
   systemProperty("spring.test.gemfire.docker.image", springTestGemfireDockerImage)
 }
