@@ -108,27 +108,4 @@ dependencyResolutionManagement {
       gradlePluginPortal()
     }
   }
-  versionCatalogs {
-    create("libs") {
-      overrideProperty("gemfireVersion")
-      overrideProperty("springDataGemFireVersion")
-      overrideProperty("springSessionDataGemFireVersion")
-      overrideProperty("springBootVersion")
-      overrideProperty("springDataBomVersion")
-      overrideProperty("springFrameworkVersion")
-      overrideProperty("springSecurityVersion")
-      overrideProperty("springSessionBomVersion")
-    }
-  }
-}
-
-fun VersionCatalogBuilder.overrideProperty(property: String) {
-  val value = System.getProperty(property)
-    ?: (settings as? ExtensionAware)?.extensions?.extraProperties?.let {
-      if (it.has(property)) it.get(property) as? String else null
-    }
-  if (value != null) {
-    logger.debug("Overriding $property: $value")
-    version(property, value)
-  }
 }
