@@ -108,4 +108,35 @@ dependencyResolutionManagement {
       gradlePluginPortal()
     }
   }
+  versionCatalogs {
+    create("libs") {
+      overrideProperty("gemfireVersion")
+      overrideProperty("springDataGemFireVersion")
+      overrideProperty("springSessionDataGemFireVersion")
+      overrideProperty("springBootVersion", "spring-boot.version")
+      overrideProperty("springDataBomVersion", "spring-data-bom.version")
+      overrideProperty("springFrameworkVersion", "spring-framework.version")
+      overrideProperty("springSecurityVersion", "spring-security.version")
+      overrideProperty("springSessionBomVersion", "spring-session.version")
+    }
+  }
+}
+
+// Gradle has no built-in way to override a version catalog value from the command line
+// (https://github.com/gradle/gradle/issues/20070). Overriding it in settings is the
+// supported approach: pass -P<name>=<version> or -D<name>=<version>, where <name> is the
+// catalog version key or one of its aliases. The aliases for the Spring BOM versions are the
+// property names Spring Boot uses to override its managed versions
+// (https://docs.spring.io/spring-boot/appendix/dependency-versions/properties.html).
+// Spring Boot publishes no such property for itself, so spring-boot.version is a name used here.
+fun VersionCatalogBuilder.overrideProperty(versionKey: String, vararg aliases: String) {
+  val extraProperties = (settings as? ExtensionAware)?.extensions?.extraProperties
+  val value = (listOf(versionKey) + aliases).firstNotNullOfOrNull { name ->
+    System.getProperty(name)
+      ?: extraProperties?.let { if (it.has(name)) it.get(name) as? String else null }
+  }
+  if (value != null) {
+    logger.debug("Overriding $versionKey: $value")
+    version(versionKey, value)
+  }
 }
