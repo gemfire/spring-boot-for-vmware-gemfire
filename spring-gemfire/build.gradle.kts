@@ -12,8 +12,8 @@ plugins {
 
 description = "Spring GemFire base build for VMware GemFire"
 
-val baseGemFireVersion: String by project
-val baseSpringVersion: String by project
+val baseGemFireVersion = project.property("baseGemFireVersion") as String
+val baseSpringVersion = project.property("baseSpringVersion") as String
 
 publishingDetails {
   artifactName.set("spring-boot-$baseSpringVersion-gemfire-core-$baseGemFireVersion")
@@ -58,6 +58,6 @@ dependencies {
 tasks.getByName<Test>("test") {
   forkEvery = 1
   maxParallelForks = 4
-  val springTestGemfireDockerImage: String by project
+  val springTestGemfireDockerImage = project.property("springTestGemfireDockerImage") as String
   systemProperty("spring.test.gemfire.docker.image", springTestGemfireDockerImage)
 }
