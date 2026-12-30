@@ -1,5 +1,15 @@
 [versions]
+springBootVersion="2.7.+"
+springDataBomVersion="2021.2.+"
+springFrameworkVersion="5.3.+"
+springSecurityVersion="5.7.+"
+springSessionBomVersion="2021.2.+"
 testcontainersVersion="1.21.4"
 
 [libraries]
+spring-boot-bom={module="org.springframework.boot:spring-boot-dependencies", version.ref="springBootVersion"}
+spring-data-bom={module="org.springframework.data:spring-data-bom", version.ref="springDataBomVersion"}
+spring-framework-bom={module="org.springframework:spring-framework-bom", version.ref="springFrameworkVersion"}
+spring-security-bom={module="org.springframework.security:spring-security-bom", version.ref="springSecurityVersion"}
+spring-session-bom={module="org.springframework.session:spring-session-bom", version.ref="springSessionBomVersion"}
 testcontainers-dependencies-bom={module="org.testcontainers:testcontainers-bom", version.ref="testcontainersVersion"}
