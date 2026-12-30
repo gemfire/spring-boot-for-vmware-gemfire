@@ -11,8 +11,8 @@ plugins {
 
 description = "VMware GemFire Integration with Eclipse Jetty declared and managed by Spring Boot"
 
-val baseGemFireVersion: String by project
-val baseSpringVersion: String by project
+val baseGemFireVersion = project.property("baseGemFireVersion") as String
+val baseSpringVersion = project.property("baseSpringVersion") as String
 
 publishingDetails {
   artifactName.set("spring-boot-$baseSpringVersion-gemfire-jetty12-$baseGemFireVersion")
