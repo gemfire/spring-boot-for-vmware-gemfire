@@ -3,9 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import java.io.FileInputStream
-import java.util.*
-
 pluginManagement {
   repositories {
     val repositoryConfigFilePath = providers.gradleProperty("spring.gemfire.repositories").getOrElse(
@@ -65,39 +62,3 @@ include("spring-geode-tests:smoke-tests:function-execution-on-region")
 include("spring-geode-tests:smoke-tests:logging")
 include("spring-geode-tests:smoke-tests:mock-session-caching")
 include("spring-geode-tests:smoke-tests:multi-store")
-
-
-dependencyResolutionManagement {
-  versionCatalogs {
-    val projectRootPath = layout.rootDirectory.asFile.toPath()
-    create("libs") {
-      val properties = Properties()
-      properties.load(FileInputStream("gradle.properties"))
-      versionOverrideFromProperties(this, properties)
-    }
-  }
-}
-
-fun versionOverrideFromPropertyIfPresent(
-  versionCatalogBuilder: VersionCatalogBuilder,
-  externalPropertyName: String,
-  catalogVersionKey: String,
-  propertiesFile: Properties
-) {
-  val propertyValue = providers.systemProperty(externalPropertyName).orNull
-    ?: propertiesFile.getProperty(externalPropertyName)
-  if (propertyValue != null) {
-    versionCatalogBuilder.version(catalogVersionKey, propertyValue)
-  }
-}
-
-fun versionOverrideFromProperties(versionCatalogBuilder: VersionCatalogBuilder, properties: Properties) {
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "gemfireVersion", "gemfireVersion", properties)
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "springDataGemFireVersion", "springDataGemFireVersion", properties)
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "springSessionDataGemFireVersion", "springSessionDataGemFireVersion", properties)
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "spring-boot.version", "springBootVersion", properties)
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "spring-data-bom.version", "springDataBomVersion", properties)
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "spring-framework.version", "springFrameworkVersion", properties)
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "spring-security.version", "springSecurityVersion", properties)
-  versionOverrideFromPropertyIfPresent(versionCatalogBuilder, "spring-session.version", "springSessionBomVersion", properties)
-}
