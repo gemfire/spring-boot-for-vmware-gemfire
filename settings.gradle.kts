@@ -85,9 +85,6 @@ project(":spring-gemfire-starter-session").name = "spring-gemfire-starter-sessio
 project(":spring-gemfire-starter-actuator").name = "spring-gemfire-starter-actuator"
 project(":spring-gemfire-starter-test").name = "spring-gemfire-starter-test"
 
-val settingsProviders = providers
-val settingsLogger = logger
-
 dependencyResolutionManagement {
   repositories {
     if (providers.gradleProperty("useMavenLocal").getOrElse("false").toBoolean()) {
@@ -116,29 +113,5 @@ dependencyResolutionManagement {
     if (providers.gradleProperty("useMavenCentral").getOrElse("false").toBoolean()) {
       gradlePluginPortal()
     }
-  }
-  versionCatalogs {
-    create("libs") {
-      overrideProperty("gemfireVersion",                  providers = settingsProviders, logger = settingsLogger)
-      overrideProperty("springDataGemFireVersion",        providers = settingsProviders, logger = settingsLogger)
-      overrideProperty("springSessionDataGemFireVersion", providers = settingsProviders, logger = settingsLogger)
-      overrideProperty("spring-boot.version",      "springBootVersion",      settingsProviders, settingsLogger)
-      overrideProperty("spring-data-bom.version",  "springDataBomVersion",   settingsProviders, settingsLogger)
-      overrideProperty("spring-framework.version", "springFrameworkVersion",  settingsProviders, settingsLogger)
-      overrideProperty("spring-security.version",  "springSecurityVersion",   settingsProviders, settingsLogger)
-      overrideProperty("spring-session.version",   "springSessionBomVersion", settingsProviders, settingsLogger)
-    }
-  }
-}
-
-fun VersionCatalogBuilder.overrideProperty(
-  gradlePropertyName: String,
-  catalogVersionKey: String = gradlePropertyName,
-  providers: org.gradle.api.provider.ProviderFactory,
-  logger: org.gradle.api.logging.Logger
-) {
-  providers.gradleProperty(gradlePropertyName).orNull?.let { value ->
-    logger.lifecycle("Overriding version catalog entry '$catalogVersionKey' = '$value'")
-    version(catalogVersionKey, value)
   }
 }
