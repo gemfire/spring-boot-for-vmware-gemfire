@@ -11,8 +11,8 @@ plugins {
 
 description = "Spring Boot Actuator Starter for VMware GemFire"
 
-val baseGemFireVersion: String by project
-val baseSpringVersion: String by project
+val baseGemFireVersion = project.property("baseGemFireVersion") as String
+val baseSpringVersion = project.property("baseSpringVersion") as String
 
 publishingDetails {
   artifactName.set("spring-boot-actuator-$baseSpringVersion-gemfire-$baseGemFireVersion")
