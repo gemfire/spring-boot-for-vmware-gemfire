@@ -26,8 +26,8 @@ plugins {
 
 description = "Spring Boot Starter for VMware GemFire"
 
-val baseGemFireVersion: String by project
-val baseSpringVersion: String by project
+val baseGemFireVersion = project.property("baseGemFireVersion") as String
+val baseSpringVersion = project.property("baseSpringVersion") as String
 
 publishingDetails {
   artifactName.set("spring-boot-$baseSpringVersion-gemfire-$baseGemFireVersion")
@@ -91,11 +91,11 @@ tasks {
     dependsOn(javadocJarTask)
     doLast {
       val storage =
-        StorageOptions.newBuilder().setProjectId(project.properties["docsGCSProject"].toString()).setCredentials(
-          GoogleCredentials.fromStream(FileInputStream(project.properties["docsGCSProjectCredentials"].toString()))).build().getService()
+        StorageOptions.newBuilder().setProjectId(project.findProperty("docsGCSProject").toString()).setCredentials(
+          GoogleCredentials.fromStream(FileInputStream(project.findProperty("docsGCSProjectCredentials").toString()))).build().getService()
       val javadocJarFiles = javadocJarTask.get().outputs.files
       val blobId = BlobId.of(
-        project.properties["docsGCSBucket"].toString(),
+        project.findProperty("docsGCSBucket").toString(),
         "${publishingDetails.artifactName.get()}/${project.version}/${javadocJarFiles.singleFile.name}"
       )
       val blobInfo = BlobInfo.newBuilder(blobId).build()
