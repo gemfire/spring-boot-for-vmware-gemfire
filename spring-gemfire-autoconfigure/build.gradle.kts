@@ -13,7 +13,7 @@ plugins {
 description = "Spring Boot Auto-Configuration for VMware GemFire"
 
 publishingDetails {
-  artifactName.set("spring-boot-2.7-gemfire-autoconfigure-${ProjectUtils.getGemFireBaseVersion(property("gemfireVersion").toString())}")
+  artifactName.set("spring-boot-2.7-gemfire-autoconfigure-${ProjectUtils.getGemFireBaseVersion(libs.versions.gemfireVersion.get())}")
   longName.set(project.description)
   description.set(project.description)
 }

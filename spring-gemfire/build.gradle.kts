@@ -20,7 +20,7 @@ plugins {
 description = "Spring GemFire base build for VMware GemFire"
 
 publishingDetails {
-  artifactName.set("spring-boot-2.7-gemfire-core-${ProjectUtils.getGemFireBaseVersion(property("gemfireVersion").toString())}")
+  artifactName.set("spring-boot-2.7-gemfire-core-${ProjectUtils.getGemFireBaseVersion(libs.versions.gemfireVersion.get())}")
   longName.set(project.description)
   description.set(project.description)
 }

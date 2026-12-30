@@ -3,9 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import java.io.FileInputStream
-import java.util.*
-
 pluginManagement {
   repositories {
     val repositoryConfigFilePath = providers.gradleProperty("spring.gemfire.repositories").getOrElse(
@@ -79,28 +76,13 @@ include("spring-gemfire-samples:intro:quick-start")
 dependencyResolutionManagement {
   versionCatalogs {
     create("libs") {
-      val properties = Properties()
-      properties.load(FileInputStream("gradle.properties"))
-      versionOverrideFromProperties(this, properties)
+      // Versions live in gradle/libs.versions.toml; override any of them with -P<name>=<version>
+      listOf("gemfireVersion", "springDataGemFireVersion", "springSessionDataGemFireVersion").forEach { name ->
+        providers.gradleProperty(name).orNull?.let { version(name, it) }
+      }
     }
     create("bom") {
       from(files("gradle/bom.versions.toml"))
     }
   }
-}
-
-fun versionOverrideFromProperty(
-  versionCatalogBuilder: VersionCatalogBuilder,
-  propertyName: String,
-  propertiesFile: Properties
-): String {
-  val propertyValue = providers.systemProperty(propertyName).getOrElse(propertiesFile.getProperty(propertyName))
-
-  return versionCatalogBuilder.version(propertyName, propertyValue)
-}
-
-fun versionOverrideFromProperties(versionCatalogBuilder: VersionCatalogBuilder, properties: Properties) {
-  versionOverrideFromProperty(versionCatalogBuilder, "gemfireVersion", properties)
-  versionOverrideFromProperty(versionCatalogBuilder, "springDataGemFireVersion", properties)
-  versionOverrideFromProperty(versionCatalogBuilder, "springSessionDataGemFireVersion", properties)
 }

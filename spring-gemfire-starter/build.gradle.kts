@@ -23,7 +23,7 @@ plugins {
 
 description = "Spring Boot Starter for VMware GemFire"
 
-val gemfireVersion = ProjectUtils.getGemFireBaseVersion(property("gemfireVersion").toString())
+val gemfireVersion = ProjectUtils.getGemFireBaseVersion(libs.versions.gemfireVersion.get())
 
 publishingDetails {
   artifactName.set("spring-boot-2.7-gemfire-$gemfireVersion")

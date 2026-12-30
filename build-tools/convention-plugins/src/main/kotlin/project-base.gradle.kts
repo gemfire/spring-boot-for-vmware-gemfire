@@ -66,7 +66,9 @@ configurations.all {
 }
 
 fun getGemFireBaseVersion(): String {
-  return getBaseVersion(property("gemfireVersion").toString())
+  return getBaseVersion(
+    extensions.getByType<VersionCatalogsExtension>().named("libs").findVersion("gemfireVersion").get().requiredVersion
+  )
 }
 
 fun getBaseVersion(version: String): String {

@@ -12,7 +12,7 @@ plugins {
 description = "Spring Boot Starter for Spring Session using VMware GemFire"
 
 publishingDetails {
-  artifactName.set("spring-boot-session-2.7-gemfire-${ProjectUtils.getGemFireBaseVersion(property("gemfireVersion").toString())}")
+  artifactName.set("spring-boot-session-2.7-gemfire-${ProjectUtils.getGemFireBaseVersion(libs.versions.gemfireVersion.get())}")
   longName.set(project.description)
   description.set(project.description)
 }
