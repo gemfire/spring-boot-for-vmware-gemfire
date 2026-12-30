@@ -39,7 +39,7 @@ tasks.getByName<Test>("test") {
 	dependsOn(tasks.named<Jar>("testJar"))
 	forkEvery = 1
 	maxParallelForks = 4
-	val springTestGemfireDockerImage: String by project
+	val springTestGemfireDockerImage = project.property("springTestGemfireDockerImage") as String
 	systemProperty("spring.test.gemfire.docker.image", springTestGemfireDockerImage)
 	systemProperty("TEST_JAR_PATH", tasks.getByName<Jar>("testJar").outputs.files.singleFile.canonicalPath)
 }
