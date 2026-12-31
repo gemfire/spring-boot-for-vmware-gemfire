@@ -21,7 +21,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.data.gemfire.GemfireTemplate;
 import org.springframework.data.gemfire.config.annotation.EnableClusterDefinedRegions;
-import org.springframework.data.gemfire.tests.integration.ForkingClientServerIntegrationTestsSupport;
 import org.springframework.data.gemfire.util.CollectionUtils;
 import org.springframework.geode.boot.autoconfigure.RegionTemplateAutoConfiguration;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -42,7 +41,6 @@ import org.springframework.test.context.junit4.SpringRunner;
  * @see org.springframework.context.annotation.Bean
  * @see org.springframework.data.gemfire.GemfireTemplate
  * @see org.springframework.data.gemfire.config.annotation.EnableClusterDefinedRegions
- * @see org.springframework.data.gemfire.tests.integration.ForkingClientServerIntegrationTestsSupport
  * @see org.springframework.geode.boot.autoconfigure.RegionTemplateAutoConfiguration
  * @see org.springframework.test.context.junit4.SpringRunner
  * @since 1.1.0
@@ -53,8 +51,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 	webEnvironment = SpringBootTest.WebEnvironment.NONE
 )
 @SuppressWarnings("unused")
-public class ServerDefinedRegionTemplateAutoConfigurationIntegrationTests
-		extends ForkingClientServerIntegrationTestsSupport {
+public class ServerDefinedRegionTemplateAutoConfigurationIntegrationTests {
 
 	private static GemFireCluster gemFireCluster;
 
