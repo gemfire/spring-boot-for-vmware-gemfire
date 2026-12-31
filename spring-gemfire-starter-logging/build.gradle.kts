@@ -24,7 +24,7 @@ dependencies {
   api("ch.qos.logback:logback-classic")
   api("org.apache.logging.log4j:log4j-to-slf4j")
 
-  implementation("org.codehaus.janino:janino")
+  implementation(libs.janino)
   implementation("org.springframework:spring-core")
 
   testImplementation(project(":spring-gemfire-starter-test"))
