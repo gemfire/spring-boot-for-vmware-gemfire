@@ -4,6 +4,7 @@ benManesVersions = "0.54.0"
 findbugsVersion = "3.0.2"
 gemFireTestContainersVersion = "3.0.0"
 gemfireVersion = "10.3.6"
+janinoVersion = "3.1.12"
 kotlinGradlePluginVersion = "2.2.21"
 littlerobotsVersionCatalogUpdate = "1.1.3"
 lombokVersion = "1.18.48"
@@ -32,6 +33,7 @@ gemfire-tcp-server = { module = "com.vmware.gemfire:gemfire-tcp-server", version
 gemfire-testcontainers = { module = "dev.gemfire:gemfire-testcontainers", version.ref = "gemFireTestContainersVersion" }
 gemfire-web = { module = "com.vmware.gemfire:gemfire-web", version.ref = "gemfireVersion" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlinGradlePluginVersion" }
+janino = { module = "org.codehaus.janino:janino", version.ref = "janinoVersion" }
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombokVersion" }
 mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockitoCoreVersion" }
 mockito-subclass = { module = "org.mockito:mockito-subclass", version.ref = "mockitoCoreVersion" }
